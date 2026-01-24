@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Association{
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  produits Produit[]
+  categories  Category[]
+  transactions Transaction[]
+
+}
+
+model Produit{
+  id String  @id @default(uuid())
+  name String
+  description String
+  prix Float
+  quantite Int
+  Unite String
+  imageUrl String
+  imagePublicId String?
+  categoryId String
+  associationId String?
+
+  category Category @relation(fields: [categoryId],references: [id],onDelete: Cascade)
+  association Association? @relation(fields: [associationId],references: [id])
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id String @id @default(uuid())
+  name String
+  description String
+
+  associationId String?
+  association Association? @relation(fields: [associationId],references: [id])
+  produits Produit[]
+}
+model Transaction{
+   id String @id @default(uuid())
+   type String
+   quantite Int
+   produitId String
+   associationId String?
+
+  produit Produit? @relation(fields: [produitId],references: [id])
+  association Association? @relation(fields: [associationId],references: [id])
+
+  createdAt DateTime @default(now())
+
+}
