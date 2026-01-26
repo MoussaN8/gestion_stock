@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState, useTransition } from "react";
 import Wrapper from "../components/Wrapper";
-import { Category } from "../generated/prisma/client";
+import { Category } from "@prisma/client";
 import { createProduct, updateProduct } from "../actions/product/product.actions";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

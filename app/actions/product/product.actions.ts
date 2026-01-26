@@ -1,6 +1,6 @@
 "use server";
 import prisma from "@/lib/prisma";
-import { Produit } from "@/app/generated/prisma/client";
+import { Produit } from  '@prisma/client';
 import { revalidatePath } from "next/cache";
 import {
   produitSchema,
@@ -329,7 +329,7 @@ export async function donateProduct(donateItems:DonItem[],email:string){
   const association = await getAssociation(email);
   if(!association) throw new Error("L'association est requiq  !");
 
-  await prisma.$transaction(async(tx)=>{
+  await prisma.$transaction(async(tx:any)=>{
     for(const item of donateItems){
       if(item.quantity<=0) throw new Error("La quantité saisie doit être supérieur à 0 !");
       const produit = await tx.produit.findFirst({

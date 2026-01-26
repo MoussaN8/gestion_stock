@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { getTransaction } from '../actions/actions';
 import { toast } from 'react-toastify';
-import { Transaction } from '../generated/prisma/client';
+import { Transaction } from "@prisma/client";
 import EmptyState from './Empty-state';
 import Image from "next/image";
 import { TypeTransaction } from '../types/produit-type';

@@ -6,7 +6,7 @@ import CategoryModal from "@/app/components/Category-modal";
 import { useUser } from "@clerk/nextjs";
 import { toast } from "react-toastify";
 import {createCategory, deleteCategory, updateCategory } from "@/app/actions/category/category.actions";
-import { Category } from "@/app/generated/prisma/client";
+import { Category } from '@prisma/client';
 import EmptyState from "../components/Empty-state";
 import { Pencil, Trash } from "lucide-react";
 import { checkAndAddAssociation } from "../actions/actions";

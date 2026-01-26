@@ -3,7 +3,8 @@ import prisma from "@/lib/prisma";
 import { StatsProduits, SummaryType, TypeTransaction } from "../types/produit-type";
 import { email, success } from "zod";
 import { error } from "console";
-
+import { Transaction }  from '@prisma/client';
+import { Prisma } from '@prisma/client'
 export async function checkAndAddAssociation(name: string, email: string) {
   if (!email || !name) {
     throw new Error("le nom et l'email sont obligatoires");
@@ -60,7 +61,7 @@ export async function getTransaction(
         },
       },
     });
-    return transactions.map((tx) => ({
+    return transactions.map((tx:any) => ({
       ...tx,
       categoryName: tx.produit?.category.name ?? null,
       produitName: tx.produit?.name ?? null,
@@ -98,11 +99,11 @@ export async function getProductOverviewStats(
     });
 
     // récupérer les catégories de manière unique avec set
-    const categorySet = new Set(produits.map((p)=>p.category.name));
+    const categorySet = new Set(produits.map((p:any)=>p.category.name));
     const totalProduits = produits.length;
     const totalCategories = categorySet.size;
     const totalTransactions = transactions.length;
-    const totalStock = produits.reduce((acc,p)=>{
+    const totalStock = produits.reduce((acc:any,p:any)=>{
       return (acc + (p.quantite * p.prix))
     },0);
     return {
@@ -143,11 +144,11 @@ export async function getCategoryDistribution(
         }
       },
     });
-    const data = categoryWithProductCount.map((c)=>({
+    const data = categoryWithProductCount.map((c:any)=>({
       name:c.name,
       value:c.produits.length
     }))
-    .sort((a,b)=>a.value-b.value)
+    .sort((a:any,b:any)=>a.value-b.value)
     .slice(0,T)
     return data
   } catch (e) {
@@ -175,9 +176,9 @@ export async function getSummary(email: string):Promise<SummaryType>{
         category:true
       },
     });
-    const inStock = produits.filter((p)=>p.quantite>5)
-    const lowStock = produits.filter((p)=>p.quantite>0 && p.quantite<=2)
-    const outStock = produits.filter((p)=>p.quantite===0)
+    const inStock = produits.filter((p:any)=>p.quantite>5)
+    const lowStock = produits.filter((p:any)=>p.quantite>0 && p.quantite<=2)
+    const outStock = produits.filter((p:any)=>p.quantite===0)
     const criticalStock=[...lowStock,...outStock]
 
     return {

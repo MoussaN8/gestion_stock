@@ -1,6 +1,6 @@
 "use server";
 import prisma from "@/lib/prisma";
-import { Category } from "@/app/generated/prisma/client";
+import { Category }  from '@prisma/client';
 import { revalidatePath } from "next/cache";
 import { getAssociation } from "../actions";
 

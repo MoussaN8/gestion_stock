@@ -1,4 +1,4 @@
-import { Produit, Transaction } from "../generated/prisma/client";
+import { Produit, Transaction } from "@prisma/client";
 
 export  type ProduitAvecCategory = Produit & {
 category:{

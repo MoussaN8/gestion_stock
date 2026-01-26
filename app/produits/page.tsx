@@ -1,5 +1,5 @@
 
-import { Produit } from '../generated/prisma/client'
+import { Produit } from "@prisma/client"
 import { readProducts } from '../actions/product/product.actions'
 import { currentUser } from '@clerk/nextjs/server'
 import ProduitClient from './produitClient';
